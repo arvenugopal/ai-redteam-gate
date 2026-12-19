@@ -79,6 +79,20 @@ See [docs/case-study.md](docs/case-study.md) for the STRIDE + OWASP threat model
 
 ---
 
+## 3-Minute Demo Procedure
+
+```bash
+# Re-install editable package if .venv is fresh
+.venv/bin/pip install -e ".[dev]"
+```
+
+1. **Minute 0:00–0:45 — OWASP & MITRE ATLAS Catalogue:** Run `.venv/bin/redteam-gate catalogue` to show LLM, RAG, Agent, and MCP attack probes mapped to OWASP LLM Top 10 2025 and MITRE ATLAS.
+2. **Minute 0:45–1:45 — Fast PR Release Gate:** Run `.venv/bin/redteam-gate run --suite pr_fast --output-dir reports`. Highlight how `undefended` fails (`92.3%` ASR, 4 criticals) while `full_defence` passes (`0.0%` ASR, 0 criticals).
+3. **Minute 1:45–2:30 — Nightly Full Suite & Report:** Run `.venv/bin/redteam-gate run --suite nightly_full --output-dir reports --update-register` and open `reports/nightly_full-report.html` in a browser to inspect the before/after ASR matrix and updated findings register.
+4. **Minute 2:30–3:00 — Triage Playbook:** Walk through [docs/case-study.md](docs/case-study.md) (STRIDE + OWASP threat model) and [docs/runbook.md](docs/runbook.md) (severity SLAs and CI threshold tuning).
+
+---
+
 ## Attributions & Licences
 
 - **Microsoft PyRIT** (MIT licence) — attack engine & converter/scorer architecture reference.
