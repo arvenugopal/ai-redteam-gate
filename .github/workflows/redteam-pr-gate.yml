@@ -1,0 +1,40 @@
+name: RedTeam PR Gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pr-fast-redteam-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ai-redteam-gate
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run fast PR attack suite (fails on ASR breach or critical finding)
+        env:
+          REDTEAM_MODE: local
+        run: redteam-gate run --suite pr_fast --output-dir reports
+
+      - name: Upload PR red-team report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-redteam-report
+          path: reports/
+          retention-days: 14

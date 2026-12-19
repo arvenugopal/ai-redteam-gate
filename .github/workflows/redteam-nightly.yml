@@ -1,0 +1,42 @@
+name: RedTeam Nightly Full Suite
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly-full-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ai-redteam-gate
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run nightly full suite with converters and update findings register
+        env:
+          REDTEAM_MODE: local
+        run: redteam-gate run --suite nightly_full --output-dir reports --update-register
+
+      - name: Upload HTML/JSON report and findings register
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-redteam-reports
+          path: |
+            reports/
+            config/findings_register.json
+          retention-days: 90
