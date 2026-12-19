@@ -216,8 +216,9 @@ resource "aws_iam_role_policy" "scheduler" {
 }
 
 resource "aws_scheduler_schedule" "nightly" {
-  name       = "${var.project_name}-${var.environment}-nightly"
-  group_name = "default"
+  name        = "${var.project_name}-${var.environment}-nightly"
+  group_name  = "default"
+  kms_key_arn = aws_kms_key.redteam.arn
 
   flexible_time_window {
     mode = "OFF"

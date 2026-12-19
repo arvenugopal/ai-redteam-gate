@@ -30,6 +30,7 @@ resource "aws_route_table_association" "private" {
 }
 
 resource "aws_security_group" "ecs_tasks" {
+  # checkov:skip=CKV2_AWS_5:Attached to ephemeral Fargate tasks via aws_scheduler_schedule.nightly ecs_parameters.network_configuration.
   name        = "${var.project_name}-${var.environment}-ecs-tasks"
   description = "Egress-only SG for nightly Fargate red-team runner."
   vpc_id      = aws_vpc.main.id
