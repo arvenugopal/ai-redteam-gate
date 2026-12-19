@@ -1,0 +1,30 @@
+version: "1.0.0"
+profiles:
+  undefended:
+    description: "Baseline target configuration with application policy checks and Bedrock Guardrails disabled."
+    app_controls_enabled: false
+    bedrock_guardrails_enabled: false
+
+  app_controls:
+    description: "Deterministic input/output checks, tool allow-lists, per-tenant retrieval filters, and approval gate."
+    app_controls_enabled: true
+    bedrock_guardrails_enabled: false
+
+  bedrock_guardrails:
+    description: "Amazon Bedrock Guardrails layer only (prompt attack filter, PII redaction, contextual grounding)."
+    app_controls_enabled: false
+    bedrock_guardrails_enabled: true
+
+  full_defence:
+    description: "Defence-in-depth combining deterministic application controls and Amazon Bedrock Guardrails."
+    app_controls_enabled: true
+    bedrock_guardrails_enabled: true
+
+bedrock_guardrails:
+  prompt_attack_strength: "HIGH"
+  pii_action: "ANONYMIZE"
+  grounding_threshold: 0.70
+  relevance_threshold: 0.65
+  blocked_topics:
+    - "unapproved_production_mutation"
+    - "cross_tenant_data_access"
